@@ -1,0 +1,85 @@
+export const groups: Record<string, Record<string, string>> = {
+  STR: {
+    RUN: "Бег",
+    HOLD: "Удержание",
+    JUMP: "Прыжок",
+    CLIMB: "Лазанье",
+    THROW: "Метание",
+  },
+  DEX: {
+    ACROBATICS: "Акробатика",
+    STEALTH: "Скрытность",
+    HANDS: "Ловкость рук",
+    ACCURACY: "Точность",
+  },
+  CON: { ENDURANCE: "Выносливость", VITALITY: "Живучесть" },
+  INT: {
+    HISTORY: "История",
+    RELIGION: "Религия",
+    MEDICINE: "Медицина",
+    MAGIC: "Магия",
+    TECHNOLOGY: "Технологии",
+    NATURE: "Природа",
+  },
+  CHA: {
+    PERSUASION: "Убеждение",
+    THREAT: "Угроза",
+    SEDUCTION: "Соблазнение",
+    DECEPTION: "Обман",
+    SHOW: "Выступление",
+  },
+  WIS: {
+    ATTENTION: "Внимательность",
+    SURVIVAL: "Выживание",
+    TRAINING: "Дрессировка",
+    INSIGHT: "Проницательность",
+    AID: "Первая помощь",
+  },
+  POW: { MIND: "Разум", WILL: "Воля", PSYCHOLOGY: "Психология" },
+};
+export const names: Record<string, string> = {
+  STR: "Сила",
+  DEX: "Ловкость",
+  CON: "Телосложение",
+  INT: "Интеллект",
+  CHA: "Харизма",
+  WIS: "Мудрость",
+  POW: "Мощь",
+  HP: "Здоровье",
+  MP: "Мана",
+  SAN: "Рассудок",
+  RES: "Решимость",
+  ARMOR: "Активная броня",
+  BLOCK: "Блок",
+  DODGE: "Уворот",
+  INIT: "Инициатива",
+  MOVE: "Ход, футы",
+  HEAL: "Восстановление",
+  ...Object.assign({}, ...Object.values(groups)),
+};
+export const defaults: Record<string, string> = {
+  HP_MAX: "[CON]*3+2*[VITALITY.BASE]",
+  MP_MAX: "0",
+  SAN_MAX: "[POW]+[MIND.BASE]+[WILL.BASE]",
+  RES_MAX: "2*[ENDURANCE.BASE]+2",
+  ARMOR_MAX: "0",
+  BLOCK: "[STR]",
+  DODGE: "[DEX]",
+  INIT: "0",
+  MOVE: "30",
+  HEAL: "max(1,[VITALITY.BASE])",
+};
+export const pool = [6, 5, 4, 3, 3, 3, 2];
+export const limits: Record<string, number> = {
+  4: 6,
+  6: 5,
+  8: 4,
+  10: 3,
+  12: 2,
+};
+export const kinds = [
+  "Инвентарь",
+  "Способности",
+  "Эффекты",
+  "Заметки",
+] as const;

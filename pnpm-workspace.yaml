@@ -1,0 +1,5 @@
+storeDir: .codex/tmp/store
+cacheDir: .codex/tmp/cache
+allowBuilds:
+  esbuild: true
+  sharp: true

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.codex/tasks/
+.codex/tmp/
+.codex/plans/
+.codex/reports/
+references/
+*.pdf
+*.json
+!package.json
+!tsconfig.json
+!components.json
+test-results/
+playwright-report/
+.env*

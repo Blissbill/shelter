@@ -1,0 +1,96 @@
+.iconTools,
+.iconGroups {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.chooseSymbol {
+  border-color: #614f39;
+  color: #e0c397;
+  gap: 10px;
+}
+.iconPanel {
+  padding: 10px;
+  margin-top: 8px;
+  border: 1px solid #49433c;
+  border-radius: 8px;
+  background: #151619;
+}
+.iconGroups button {
+  font-size: 0.91rem;
+  padding-inline: 8px;
+  color: #beb6aa;
+}
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 5px;
+  max-height: min(32dvh, 260px);
+  overflow: auto;
+  margin-block: 8px;
+  overscroll-behavior: contain;
+}
+.iconGrid button {
+  min-height: 48px;
+  color: #dec59c;
+  background: #222327;
+  border-color: #39393a;
+}
+.iconGrid button:hover {
+  border-color: #ab9168;
+}
+.iconPicker button[aria-pressed="true"] {
+  color: #ffeacb;
+  background: #54242e;
+  border-color: #a04a54;
+}
+.iconGrid svg,
+.itemSymbol {
+  width: 24px;
+  height: 24px;
+}
+.itemSymbol {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.customSymbol {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.removeEntry {
+  border-block: 1px solid #51423a;
+  padding: 16px 0;
+}
+.removeEntry strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.14rem;
+  color: #f0d8b8;
+}
+.removeEntry p {
+  margin-bottom: 0;
+}
+.removeEntry + footer {
+  justify-content: flex-end;
+  gap: 10px;
+}
+.removeEntry + footer button {
+  padding-inline: 18px;
+}
+.removeEntry + footer button:first-child {
+  border-color: #565052;
+}
+.modal:has(.removeEntry) {
+  width: min(440px, 94vw);
+}
+.modal:has(.removeEntry) h2 {
+  font-size: 1.7rem;
+}
+.modal:has(.iconPicker) {
+  overscroll-behavior: contain;
+}

@@ -1,0 +1,232 @@
+.gearLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(285px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.gearLayout section {
+  margin: 0;
+  padding: clamp(12px, 1.5vw, 24px);
+}
+.gearLayout header {
+  margin-bottom: 16px;
+  border-bottom: 1px solid #554637;
+  padding-bottom: 12px;
+}
+.gearLayout h2 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+.bodyMap {
+  display: grid;
+  grid-template-columns: 30% 40% 30%;
+  align-items: stretch;
+}
+.bodyMap > div {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 12px;
+}
+.figure {
+  width: 100%;
+  height: 100%;
+  max-height: 490px;
+  align-self: center;
+}
+.socket {
+  width: 100%;
+  gap: 10px;
+  padding: 8px;
+  justify-content: flex-start;
+  border: 1px solid #454342;
+  background: #15171a;
+  color: #c1b8aa;
+  min-height: 68px;
+  font-size: 0.95rem;
+  text-align: left;
+}
+.socket svg,
+.inspectItem svg:first-child {
+  width: 26px;
+  height: 26px;
+  color: #938573;
+}
+.socket small,
+.inspectItem small {
+  display: block;
+  color: #9e9891;
+  font-size: 0.82rem;
+  margin-top: 3px;
+}
+.socket.worn {
+  border-color: #826641;
+  color: #f0d7b1;
+  background: #29241f;
+}
+.socket.worn svg,
+.socket.worn small,
+.gearDetails b,
+.bonuses b {
+  color: #e2bf8d;
+}
+.gearLayout .chosen {
+  background: #40252a;
+  border-color: #c17474;
+}
+.socket.fit {
+  border-color: #b69869;
+  box-shadow: 0 0 0 1px #b69869;
+}
+.socket.over,
+.gearGhost {
+  background: #683340;
+  color: #fff4ea;
+  border: 1px solid #deb180;
+}
+.gearGhost {
+  padding: 10px;
+  border-radius: 6px;
+}
+.hands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.hands .socket {
+  justify-content: center;
+}
+.gearSearch {
+  position: relative;
+}
+.gearSearch svg {
+  position: absolute;
+  left: 12px;
+  top: 16px;
+  color: #a69b90;
+}
+.gearSearch input {
+  padding-left: 42px;
+}
+.gearItem {
+  display: flex;
+  align-items: center;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #373637;
+  background: #16181b;
+}
+.inspectItem {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+}
+.inspectItem span {
+  flex: 1;
+}
+.gearItem .handle {
+  min-width: 44px;
+  min-height: 56px;
+}
+.gearItem.dragging {
+  opacity: 0.35;
+}
+.gearDetails {
+  padding: 10px;
+  background: #161719;
+  border: 1px solid #63513d;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.gearDetails p {
+  max-height: 150px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.gearDetails select {
+  flex: 1;
+  min-width: 115px;
+}
+.gearDetails .wrap {
+  gap: 4px;
+}
+.filterGear {
+  width: 100%;
+  justify-content: space-between;
+  color: var(--gold);
+}
+.bagRows {
+  max-height: 50dvh;
+  overflow: auto;
+}
+.pack > small {
+  display: block;
+  margin-top: 12px;
+}
+.bonuses {
+  border-top: 1px solid #594735;
+  margin-top: 18px;
+}
+.paperDoll {
+  container-type: inline-size;
+}
+@container (max-width:495px) {
+  .bodyMap {
+    grid-template-columns: 26% 48% 26%;
+  }
+  .socket {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    gap: 3px;
+    padding: 5px;
+  }
+  .bodyMap > div {
+    gap: 7px;
+  }
+  .socket:not(.worn) small {
+    display: none;
+  }
+  .socket svg {
+    height: 22px;
+    width: 22px;
+  }
+  .hands .socket {
+    flex-direction: row;
+  }
+  .socket.worn small {
+    font-size: 0.77rem;
+  }
+}
+@media (max-width: 960px), (orientation: portrait) {
+  .gearLayout {
+    grid-template-columns: 1fr;
+  }
+  .gearLayout .pack {
+    max-height: none;
+  }
+  .bagRows {
+    max-height: 55dvh;
+  }
+}
+@media (max-width: 600px) {
+  .gearLayout section {
+    padding: 10px;
+  }
+  .gearLayout h2 {
+    font-size: 1.55rem;
+  }
+  .gearLayout header {
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .gearLayout {
+    gap: 10px;
+  }
+  .hands {
+    gap: 8px;
+    margin-top: 8px;
+  }
+}
