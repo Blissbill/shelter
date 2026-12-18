@@ -26,9 +26,29 @@ db.version(5)
 const heroes = db.table<Hero, string>("heroes"),
   history: Table<{ seq?: number; hero: string; data: Hero }, number> =
     db.table("history");
-export const list = () => heroes.orderBy("updated").reverse().toArray();
+// Safari может вернуть UnknownError при открытии курсора на пустом индексе.
+export const list = async () =>
+  (await heroes.toArray()).sort(
+    (a, b) => b.updated - a.updated || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0),
+  );
+export const deletedHeroes = (live: Hero[]) =>
+  db.transaction("r", history, async () => {
+    if (!(await history.count())) return [];
+    const active = new Set(live.map((h) => h.id));
+    const ids = await history.orderBy("hero").uniqueKeys();
+    return Promise.all(
+      ids
+        .map(String)
+        .filter((id) => !active.has(id))
+        .map(async (id) => (await snapshots(id))[0].data),
+    );
+  });
 export const snapshots = (id: string) =>
-  history.where("hero").equals(id).reverse().toArray();
+  history
+    .where("hero")
+    .equals(id)
+    .toArray()
+    .then((rows) => rows.reverse());
 export async function save(all: Hero[], remove = false) {
   return db.transaction("rw", heroes, history, async () => {
     for (const h of all) {

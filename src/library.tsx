@@ -1,7 +1,17 @@
 import { askName, approve } from "./requests";
 import { useEffect, useState } from "react";
 import { create, decode, id, type Hero, engine } from "./model";
-import { db, edit, flush, list, open, report, save, snapshots } from "./db";
+import {
+  db,
+  deletedHeroes,
+  edit,
+  flush,
+  list,
+  open,
+  report,
+  save,
+  snapshots,
+} from "./db";
 import { Check, Modal, N, Select } from "./ui";
 import { Button } from "./components/ui/button";
 import { groups } from "./system";
@@ -32,15 +42,7 @@ export function Library({ go }: { go: () => void }) {
       .then(list)
       .then(async (live) => {
         set(live);
-        const ids = await db.table("history").orderBy("hero").uniqueKeys();
-        const missing = ids
-          .map(String)
-          .filter((a) => !live.some((b) => b.id === a));
-        trash(
-          await Promise.all(
-            missing.map(async (a) => (await snapshots(a))[0].data),
-          ),
-        );
+        trash(await deletedHeroes(live));
       })
       .catch(report);
   useEffect(() => {
